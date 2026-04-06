@@ -1,0 +1,69 @@
+{
+  "Routes": [
+    {
+      "UpstreamPathTemplate": "/api/users/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/auth/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "SwaggerKey": "userservice"
+    },
+    {
+      "UpstreamPathTemplate": "/api/products/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/products/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "SwaggerKey": "productservice"
+    },
+    {
+      "UpstreamPathTemplate": "/api/cart/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/cart/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "SwaggerKey": "cartservice"
+    },
+    {
+      "UpstreamPathTemplate": "/api/orders/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/orders/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "SwaggerKey": "orderservice"
+    },
+    {
+      "UpstreamPathTemplate": "/api/payments/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/payments/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "SwaggerKey": "paymentservice"
+    }
+  ],
+  "SwaggerEndPoints": [
+    {
+      "Key": "userservice",
+      "Config": [ { "Name": "User Service", "Version": "v1", "Url": "http://localhost:5001/swagger/v1/swagger.json" } ]
+    },
+    {
+      "Key": "productservice",
+      "Config": [ { "Name": "Product Service", "Version": "v1", "Url": "http://localhost:5002/swagger/v1/swagger.json" } ]
+    },
+    {
+      "Key": "cartservice",
+      "Config": [ { "Name": "Cart Service", "Version": "v1", "Url": "http://localhost:5003/swagger/v1/swagger.json" } ]
+    },
+    {
+      "Key": "orderservice",
+      "Config": [ { "Name": "Order Service", "Version": "v1", "Url": "http://localhost:5004/swagger/v1/swagger.json" } ]
+    },
+    {
+      "Key": "paymentservice",
+      "Config": [ { "Name": "Payment Service", "Version": "v1", "Url": "http://localhost:5005/swagger/v1/swagger.json" } ]
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5000"
+  }
+}
